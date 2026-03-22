@@ -1,0 +1,25 @@
+services:
+  hardhat:
+    build:
+      dockerfile: ./ethereum/hardhat/Dockerfile
+    container_name: hardhat
+    volumes:
+      - ./ethereum/hardhat/package.json:/app/package.json
+
+  hardhat-node-1:
+    build:
+      dockerfile: ./ethereum/hardhat-node/Dockerfile
+    container_name: hardhat-node-1
+    ports:
+      - "41545:8545"
+    volumes:
+      - ./ethereum/hardhat/package.json:/app/package.json
+
+  hardhat-node-2:
+    build:
+      dockerfile: ./ethereum/hardhat-node/Dockerfile
+    container_name: hardhat-node-2
+    ports:
+      - "42545:8545"
+    volumes:
+      - ./ethereum/hardhat/package.json:/app/package.json
